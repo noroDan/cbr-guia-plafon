@@ -75,6 +75,11 @@ button{font:inherit;cursor:pointer}
 .prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
 .bar a{color:var(--blue);font-weight:600;text-decoration:none;font-size:15px}
 .nav{display:flex;gap:16px;flex-wrap:wrap}
+
+.nxt{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 18px;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+.nxt.on{display:inline-flex;align-items:center}
+.nav::-webkit-scrollbar{display:none}
+@media(max-width:600px){html{scroll-padding-top:118px}.bar .wrap{gap:6px 10px;padding-block:8px}.bar strong{font-size:14px;order:1}.prog{order:2;flex:1 1 100px;height:8px}#sv{order:3;flex-basis:100%;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav{order:4;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none}.nav a{flex:none;white-space:nowrap;font-size:14px}.opt svg{height:70px}.q{padding:14px}.qh h3{font-size:19px}.hero .wrap{padding-block:22px 26px}main section{padding-block:22px 6px}.opt{padding:10px}.nxt{left:16px;right:16px;justify-content:center}}
 </style>
 <div class="bar"><div class="wrap">
  <strong id="cnt">0 de 18 definidas</strong><span id="sv" role="status" style="font-size:14px;color:var(--mute)"></span><div class="prog"><i id="pbar"></i></div>
@@ -149,6 +154,7 @@ main section{padding-block:34px 10px}
   <p class="foot">CBR Construye, S.A. de C.V. · Plafón registrable, Edificio Central 2C y Finger 2, AIM · Folio de referencia CBR/AR-2026-RFI-02</p>
  </div>
 </div></section>
+<a id="nxt" class="nxt" href="#todo">Siguiente pendiente ↓</a>
 
 <script>
 {
@@ -269,6 +275,7 @@ const summary=()=>{
   if(st['n_'+q.id])t+=`   Nota: ${st['n_'+q.id]}\n`}
  document.getElementById('out').textContent=t;
  const p=Q.filter(q=>!q.matrix&&!isDone(q));
+ const nx=document.getElementById('nxt');if(p.length){nx.href='#q-'+p[0].id;nx.textContent='Siguiente pendiente: '+(p.length)+' ↓';nx.classList.add('on')}else{nx.href='#resumen';nx.textContent='Ver resumen ↓';nx.classList.add('on')}
  document.getElementById('pend').innerHTML=p.length?p.map(q=>`<li><a style="color:#F8DC89" href="#q-${q.id}">${q.t}</a></li>`).join(''):'<li>Nada. Ya está todo definido.</li>'};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=b.dataset.q,v=b.dataset.v;
  if(b.dataset.m==='1'){const a=Array.isArray(st[q])?st[q]:[];st[q]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else st[q]=st[q]===v?undefined:v;
